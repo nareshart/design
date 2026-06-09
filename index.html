@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Creative Product Designer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css" />
+    <!-- Google Fonts Roboto -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" />
+
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="styles.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+    <!-----sign font ----->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jost:ital,wght@0,100..900;1,100..900&family=Noto+Sans+TC:wght@100..900&family=Passion+One:wght@400;700;900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik+Mono+One&family=Yesteryear&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:#f3f1ee;
+  overflow-x:hidden;
+  font-family:'Inter',sans-serif;
+  color:#111;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.main-header{
+  width:100%;
+  height:120px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:9999;
+  background:#f3f1ee;
+  transition:.4s ease;
+}
+
+.header-container{
+  width:100%;
+  max-width:1800px;
+  padding:0 70px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo a{
+  text-decoration:none;
+  font-size: 48px;
+  color:#111;
+  font-family: "Yesteryear", cursive;
+ font-weight: 500;
+ font-style: normal;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:50px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#111;
+  font-size:14px;
+  letter-spacing:2px;
+  font-weight:600;
+  position:relative;
+}
+
+.nav-links a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-8px;
+  width:0;
+  height:1px;
+  background:#111;
+  transition:.4s;
+}
+
+.nav-links a:hover::after{
+  width:100%;
+}
+
+.instagram{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.instagram svg{
+  width:22px;
+  height:22px;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero{
+  min-height:100vh;
+  padding:180px 80px 80px;
+}
+
+.grid-layout{
+  display:grid;
+  grid-template-columns:1.5fr .9fr;
+  gap:35px;
+  align-items:end;
+}
+
+.large-card{
+  background:#e7e5e4;
+  overflow:hidden;
+  position:relative;
+  height:520px;
+}
+
+.large-card img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  transition:1.2s cubic-bezier(.19,1,.22,1);
+}
+
+.small-card{
+  overflow:hidden;
+  position:relative;
+  height:420px;
+}
+
+.small-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:1.2s cubic-bezier(.19,1,.22,1);
+}
+
+/* =========================
+   HOVER EFFECTS
+========================= */
+
+.large-card:hover img,
+.small-card:hover img{
+  transform:scale(1.05);
+}
+
+.large-card::before,
+.small-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,
+  rgba(0,0,0,.15),
+  transparent);
+  opacity:0;
+  transition:.5s;
+  z-index:2;
+}
+
+.large-card:hover::before,
+.small-card:hover::before{
+  opacity:1;
+}
+
+/* =========================
+   FLOATING LABELS
+========================= */
+
+.floating-text{
+  position:absolute;
+  left:40px;
+  bottom:40px;
+  z-index:5;
+  color:#fff;
+}
+
+.floating-text span{
+  display:block;
+  font-size:12px;
+  letter-spacing:3px;
+  margin-bottom:10px;
+}
+
+.floating-text h2{
+  font-size:54px;
+  line-height:.95;
+  font-family:'Cormorant Garamond',serif;
+  font-weight:600;
+}
+
+/* =========================
+   LIVE CURSOR
+========================= */
+
+.cursor{
+  width:18px;
+  height:18px;
+  border:1px solid #111;
+  border-radius:50%;
+  position:fixed;
+  pointer-events:none;
+  z-index:99999;
+  mix-blend-mode:difference;
+}
+
+/* =========================
+   NOISE OVERLAY
+========================= */
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:url('https://grainy-gradients.vercel.app/noise.svg');
+  opacity:.04;
+  pointer-events:none;
+  z-index:999;
+}
+
+/* =========================
+   RESPONSIVE
+
+
+========================= */
+/* =========================
+   CLIENTS SECTION
+========================= */
+
+.clients-section{
+  padding:120px 80px 40px;
+}
+
+.clients-heading{
+  text-align:center;
+  margin-bottom:50px;
+}
+
+.clients-heading span{
+  font-size:14px;
+  letter-spacing:3px;
+  font-weight:600;
+}
+
+.client-logos{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:50px;
+  align-items:center;
+  margin-bottom:120px;
+  position:relative;
+  z-index:5;
+}
+
+.client-logo{
+  font-size:52px;
+  font-weight:700;
+  text-align:center;
+  color:#111 !important;
+  opacity:1 !important;
+  line-height:1.05;
+  transition:.4s ease;
+  cursor:pointer;
+  transform:none;
+  filter:none;
+  mix-blend-mode:normal;
+}
+
+.client-logo:hover{
+  transform:translateY(-6px) scale(1.03);
+  opacity:1;
+}
+
+.testimonials{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:90px;
+}
+
+.testimonial{
+  border-bottom:2px solid rgba(0,0,0,.08);
+  padding-bottom:40px;
+}
+
+.testimonial p{
+  font-size:22px;
+  line-height:1.5;
+  font-weight:400;
+  margin-bottom:45px;
+}
+
+.testimonial span{
+  font-size:14px;
+  letter-spacing:2px;
+  font-weight:600;
+  color:#444;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:991px){
+
+  .client-logos{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .testimonials{
+    grid-template-columns:1fr;
+    gap:50px;
+  }
+
+}
+
+@media(max-width:768px){
+
+  .clients-section{
+    padding:80px 25px 20px;
+  }
+
+  .client-logo{
+    font-size:30px;
+  }
+
+  .testimonial p{
+    font-size:18px;
+  }
+
+}
+
+@media(max-width:991px){
+
+  .hero{
+    padding:150px 25px 40px;
+  }
+
+  .grid-layout{
+    grid-template-columns:1fr;
+  }
+
+  .large-card{
+    height:420px;
+  }
+
+  .small-card{
+    height:380px;
+  }
+
+}
+
+@media(max-width:768px){
+
+  .main-header{
+    height:90px;
+  }
+
+  .header-container{
+    padding:0 25px;
+  }
+
+  .logo a{
+    font-size:60px;
+  }
+
+  .nav-links{
+    gap:22px;
+  }
+
+  .nav-links a{
+    font-size:11px;
+    letter-spacing:1px;
+  }
+
+  .hero{
+    padding-top:120px;
+  }
+
+  .large-card{
+    height:320px;
+  }
+
+  .small-card{
+    height:300px;
+  }
+
+  .floating-text{
+    left:25px;
+    bottom:25px;
+  }
+
+  .floating-text h2{
+    font-size:38px;
+  }
+
+}
+
+/*-- brand css---*/
+.brand{
+  width:180px;
+  height:110px;
+  background-color: white;
+  object-fit:contain;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  transition:.4s ease;
+}
+
+.brand img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  filter:grayscale(0%);
+  transition:.4s ease;
+}
+
+.brand:hover img{
+  transform:scale(1.06);
+}
+
+/* =========================
+   LOGO MARQUEE
+========================= */
+
+.logo-marquee{
+  width:100%;
+  overflow:hidden;
+  position:relative;
+  padding:40px 0;
+}
+
+.logo-track{
+  display:flex;
+  align-items:center;
+  gap:90px;
+  width:max-content;
+  animation:scrollLogos 28s linear infinite;
+}
+
+.logo-track:hover{
+  animation-play-state:paused;
+}
+
+@keyframes scrollLogos{
+
+  0%{
+    transform:translateX(0);
+  }
+
+  100%{
+    transform:translateX(-50%);
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="cursor"></div>
+
+<!-- HEADER -->
+
+<header class="main-header">
+
+  <div class="header-container">
+
+    <div class="logo">
+      <a href="index.html" class="logo">Naresh Sharma </a>
+    </div>
+
+    <nav class="nav-links">
+
+      <a href="work.html">WORK</a>
+      <a href="contact.html">CONTACT</a>
+
+      <a href="#" class="instagram">
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+             fill="none"
+             viewBox="0 0 24 24"
+             stroke="currentColor">
+
+          <rect x="2" y="2" width="20" height="20" rx="5" stroke-width="2"/>
+          <circle cx="12" cy="12" r="4" stroke-width="2"/>
+          <circle cx="18" cy="6" r="1"/>
+
+        </svg>
+
+      </a>
+
+    </nav>
+
+  </div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="grid-layout">
+
+    <!-- LEFT -->
+    <div class="large-card" onclick="window.location.href='product.html'">
+    <!--<div class="large-card">-->
+
+      <img src="https://images.unsplash.com/photo-1611816153165-fed23698666d?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Headphones">
+
+      <div class="floating-text">
+        <span>Online Cash gaming PRODUCT</span>
+        <h2>
+          Loot<br>
+          Mogul
+        </h2>
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="small-card" onclick="window.location.href='product0.html'">
+
+      <img src="https://plus.unsplash.com/premium_photo-1661964201700-be5a77a1e7e4?q=80&w=1061&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Speaker">
+
+      <div class="floating-text">
+        <span>Online Virtual Sports</span>
+        <h2>
+          Pragmaticplay<br>
+          Virtual Sports
+        </h2>
+      </div>
+
+    </div>
+
+    <!------------ new images ------------------->
+    <!-- LEFT -->
+    <div class="small-card" onclick="window.location.href='product2.html'">
+
+        <img src="https://plus.unsplash.com/premium_photo-1733342559406-34859aaf2c4d?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+
+      <div class="floating-text">
+        <span>EDITORIAL PRODUCT</span>
+        <h2>
+          Sonos<br>
+          Experience
+        </h2>
+      </div>
+
+    </div>
+    <!-- RIGHT  3-->
+
+
+    <div class="large-card" onclick="window.location.href='product1.html'">
+
+        <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Speaker">
+
+      <div class="floating-text">
+        <span>CREATIVE AUDIO</span>
+        <h2>
+          Premium<br>
+          Listening
+        </h2>
+      </div>
+
+    </div>
+
+
+
+
+
+
+
+
+
+  </div>
+
+</section>
+
+<!-- CLIENTS SECTION -->
+
+<section class="clients-section">
+
+  <div class="clients-heading">
+    <span>Brands I’ve Shaped from the Inside </span>
+  </div>
+
+
+  <div class="logo-marquee">
+
+  <div class="logo-track">
+
+
+    <div class="brand">
+      <img src="images/brands/TechMahindra.png" alt="Tech Mahindra">
+    </div>
+
+    <div class="brand">
+      <img src="images/brands/Rummy_Circle.jpg" alt="Rummy Circle">
+    </div>
+
+    <div class="brand">
+      <img src="images/brands/pragmaticplay.png" alt="pragmaticplay">
+    </div>
+
+    <div class="brand">
+      <img src="images/brands/jetsynthesys.png" alt="jetsynthesys">
+    </div>
+
+    <div class="brand">
+      <img src="images/brands/Digital_Chocolate_logo.png" alt="Digital Chocolate">
+    </div>
+
+    <div class="brand">
+      <img src="images/brands/Astute.webp" alt="Astute">
+    </div>
+
+    <div class="brand">
+      <img src="images/brands/santabanta.png" alt="Santa Banta">
+    </div>
+
+    <!-- DUPLICATE FOR INFINITE LOOP -->
+
+    <div class="brand">
+      <img src="images/brands/appsoleut.png" alt="appsoleut">
+    </div>
+
+    <div class="brand">
+      <img src="images/brands/Docusoft.png" alt="Docusoft">
+    </div>
+
+    <div class="brand">
+      <img src="images/brands/LootMogul.png" alt="LootMogul">
+    </div>
+
+    <div class="brand">
+      <img src="images/brands/jetsynthesys.png" alt="jetsynthesys">
+    </div>
+
+    <div class="brand">
+      <img src="images/brands/Digital_Chocolate_logo.png" alt="Digital Chocolate">
+    </div>
+
+    <div class="brand">
+      <img src="images/brands/Astute.webp" alt="Astute">
+    </div>
+
+    <div class="brand">
+      <img src="images/brands/santabanta.png" alt="Santa Banta">
+    </div>
+
+
+  </div>
+
+</div>
+
+  <!-- TESTIMONIALS -->
+
+  <div class="testimonials">
+
+    <!-- LEFT -->
+
+    <div class="testimonial">
+
+      <p>
+        “Naresh is a gem. His vision for immersive concepts, his control of user flows, his precision
+        when translating UI into clean code, and his organized delivery — it all leads to product design
+        that elevates our brand and blows the socks off our clients.”
+      </p>
+
+      <span>
+        VINAY JAIN / CO-FOUNDER ASTUTE
+      </span>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="testimonial">
+
+      <p>
+        His vision for aesthetic concepts, his absolute control over micro-interactions and user flows,
+        his precision when building scalable design systems, and his organized file delivery — it all leads
+        to product design that elevates our brand and blows the socks off our clients.”
+      </p>
+
+      <span>
+        SRINI REDDY / Head of Business TECH MAHINDRA
+      </span>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- Remove the container if you want to extend the Footer to full width. -->
+<div class="container my-5">
+
+  <!------- Footer ------->
+  <!------- FOOTER ------->
+
+<footer class="site-footer">
+
+  <div class="footer-grid">
+
+    <!-- ABOUT -->
+
+    <div class="footer-about">
+
+      <div class="footer-logo">
+        Naresh Sharma
+      </div>
+
+      <p>
+        "Engineering the future of digital commerce by fusing bold visuals, editorial storytelling,
+        and modern interaction with intelligent, <b>AI-driven</b> product experiences.<br>
+        <b>Backed by a vast track record in online game design, we bring gamified mechanics,
+        player-centric psychology, and high-engagement environments to every digital product."</b>
+      </p>
+
+
+      <div class="social-icons">
+
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-dribbble"></i></a>
+        <a href="#"><i class="fab fa-behance"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+
+      </div>
+
+    </div>
+
+    <!-- LINKS -->
+
+    <div class="footer-column">
+
+      <h4>NAVIGATION</h4>
+
+      <div class="footer-links">
+        <a href="#">Home</a>
+        <!---<a href="#">Projects</a>-->
+        <a href="work.html">Work</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+    </div>
+
+    <!-- SERVICES -->
+
+    <div class="footer-column">
+
+      <h4>SERVICES</h4>
+
+      <div class="footer-links">
+        <a >Product Design(UX/CX/UI)</a>
+        <a >Creative Direction</a>
+        <a >Brand Identity</a>
+        <a >Web and App Development</a>
+        <a>Marketing & Promotionals</a>
+        <a >ART and Motion Dsigns</a>
+      </div>
+
+    </div>
+
+    <!-- CONTACT -->
+
+    <div class="footer-column">
+
+      <h4>CONTACT</h4>
+
+      <div class="footer-links">
+        <a href="mailto:naresh.games@gmail.com?subject=Project%20Inquiry&body=Hello%20Naresh,%0D%0A%0D%0AI%20would%20like%20to%20discuss%20a%20project%20with%20you.">
+    naresh.games@gmail.com
+  </a>
+        <a ><h2>+91 97709 24510</h2></a>
+        <a >New Delhi, INDIA</a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- BOTTOM -->
+
+  <div class="footer-bottom">
+
+    <p>
+      © 2026 Naresh Sharma. All rights reserved.
+    </p>
+
+    <p>
+      Subtract until it's perfect.
+    </p>
+
+  </div>
+
+</footer>
+  <!-- Footer -->
+
+</div>
+<!-- End of .container -->
+
+
+   <!-- Custom scripts -->
+   <script type="text/javascript" src="js/script.js"></script>
+
+<script>
+/* =========================
+   CLIENTS ANIMATION
+========================= */
+
+gsap.from('.client-logo',{
+  y:40,
+  opacity:0,
+  stagger:.12,
+  duration:1,
+  ease:'power3.out',
+  scrollTrigger:{
+    trigger:'.clients-section',
+    start:'top 80%'
+  }
+})
+
+gsap.from('.testimonial',{
+  y:80,
+  opacity:0,
+  stagger:.25,
+  duration:1.2,
+  scrollTrigger:{
+    trigger:'.testimonials',
+    start:'top 80%'
+  }
+})
+/* =========================
+   CUSTOM CURSOR
+========================= */
+
+const cursor = document.querySelector('.cursor')
+
+window.addEventListener('mousemove',e=>{
+
+  gsap.to(cursor,{
+    x:e.clientX,
+    y:e.clientY,
+    duration:.15
+  })
+
+})
+
+/* =========================
+   HEADER ANIMATION
+========================= */
+
+gsap.from('.main-header',{
+  y:-120,
+  opacity:0,
+  duration:1.2,
+  ease:'power4.out'
+})
+
+/* =========================
+   HERO ANIMATION
+========================= */
+
+gsap.from('.large-card',{
+  x:-120,
+  opacity:0,
+  duration:1.5,
+  ease:'power4.out'
+})
+
+gsap.from('.small-card',{
+  x:120,
+  opacity:0,
+  duration:1.5,
+  delay:.2,
+  ease:'power4.out'
+})
+
+gsap.from('.floating-text',{
+  y:80,
+  opacity:0,
+  duration:1.2,
+  stagger:.2,
+  delay:.5
+})
+
+/* =========================
+   MICRO INTERACTIONS
+========================= */
+
+document.querySelectorAll('.nav-links a').forEach(link=>{
+
+  link.addEventListener('mouseenter',()=>{
+
+    gsap.to(link,{
+      y:-2,
+      duration:.3
+    })
+
+  })
+
+  link.addEventListener('mouseleave',()=>{
+
+    gsap.to(link,{
+      y:0,
+      duration:.3
+    })
+
+  })
+
+})
+
+/* =========================
+   HEADER SCROLL EFFECT
+========================= */
+
+window.addEventListener('scroll',()=>{
+
+  const header = document.querySelector('.main-header')
+
+  if(window.scrollY > 30){
+
+    header.style.background = 'rgba(243,241,238,.85)'
+    header.style.backdropFilter = 'blur(12px)'
+
+  }else{
+
+    header.style.background = '#f3f1ee'
+    header.style.backdropFilter = 'blur(0px)'
+
+  }
+
+})
+
+</script>
+
+</body>
+</html>

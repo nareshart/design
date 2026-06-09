@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Work — Scott Snyder</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jost:ital,wght@0,100..900;1,100..900&family=Noto+Sans+TC:wght@100..900&family=Passion+One:wght@400;700;900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik+Mono+One&family=Yesteryear&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:#f3f1ee;
+  color:#111;
+  overflow-x:hidden;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.main-header{
+  width:100%;
+  height:110px;
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:9999;
+  background:rgba(243,241,238,.92);
+  backdrop-filter:blur(12px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.header-container{
+  width:100%;
+  max-width:1800px;
+  padding:0 70px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo a{
+  text-decoration:none;
+  font-size: 48px;
+  color:#111;
+  font-family: "Yesteryear", cursive;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.nav-links{
+  display:flex;
+  gap:45px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#111;
+  font-size:13px;
+  letter-spacing:2px;
+  font-weight:600;
+  position:relative;
+}
+
+.nav-links a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-7px;
+  width:0;
+  height:1px;
+  background:#111;
+  transition:.4s;
+}
+
+.nav-links a:hover::after{
+  width:100%;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.work-hero{
+  padding:180px 80px 70px;
+}
+
+.work-title{
+  margin-bottom:50px;
+}
+
+.work-title span{
+  font-size:12px;
+  letter-spacing:4px;
+  color:#666;
+  display:block;
+  margin-bottom:20px;
+}
+
+.work-title h1{
+  font-size:100px;
+  line-height:.9;
+  font-family:'Cormorant Garamond',serif;
+  font-weight:600;
+}
+
+/* =========================
+   FILTERS NAV STYLE
+========================= */
+
+.filters{
+  margin-bottom:70px;
+  flex-wrap:wrap;
+}
+
+.filter-btn{
+  border:none;
+  background:none;
+  color:#111;
+  font-size:13px;
+  letter-spacing:2px;
+  font-weight:600;
+  cursor:pointer;
+  position:relative;
+  transition:.35s ease;
+  font-family:'Inter',sans-serif;
+  padding:0;
+}
+
+/* UNDERLINE EFFECT */
+
+.filter-btn::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-8px;
+  width:0;
+  height:1px;
+  background:#111;
+  transition:.4s;
+}
+
+.filter-btn:hover::after,
+.filter-btn.active::after{
+  width:100%;
+}
+
+/* HOVER */
+
+.filter-btn:hover{
+  transform:translateY(-2px);
+}
+
+/* ACTIVE */
+
+.filter-btn.active{
+  opacity:1;
+}
+
+.filter-btn:not(.active){
+  opacity:.55;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+  .filters{
+    gap:20px;
+    margin-bottom:50px;
+  }
+
+  .filter-btn{
+    font-size:11px;
+    letter-spacing:1px;
+  }
+}
+
+/* =========================
+   GALLERY
+========================= */
+
+.gallery{
+  columns:5 260px;
+  column-gap:18px;
+}
+
+.gallery-item{
+  position:relative;
+  overflow:hidden;
+  border-radius:22px;
+  margin-bottom:18px;
+  cursor:pointer;
+  break-inside:avoid;
+  background:#ddd;
+}
+
+.gallery-item img,
+.gallery-item video {
+  width: 100%;
+  height: auto;        /* Ensures the aspect ratio doesn't collapse to 0 */
+  display: block;
+  object-fit: cover;   /* Keeps the video sizing clean in columns */
+  transition: 1s cubic-bezier(.19,1,.22,1);
+}
+
+.gallery-item:hover img,
+.gallery-item:hover video {
+  transform:scale(1.05);
+}
+
+.overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.45),transparent);
+  opacity:0;
+  transition:.4s;
+  z-index: 1;
+}
+
+.gallery-item:hover .overlay{
+  opacity:1;
+}
+
+.overlay-text{
+  position:absolute;
+  left:25px;
+  bottom:25px;
+  color:#fff;
+  opacity:0;
+  transform:translateY(20px);
+  transition:.45s;
+  z-index: 2;
+}
+
+.gallery-item:hover .overlay-text{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.overlay-text span{
+  font-size:11px;
+  letter-spacing:3px;
+  display:block;
+  margin-bottom:8px;
+}
+
+.overlay-text h3{
+  font-size:28px;
+  font-family:'Cormorant Garamond',serif;
+}
+
+/* =========================
+   LIGHTBOX
+========================= */
+
+.lightbox{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.96);
+  z-index:99999;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  pointer-events:none;
+  transition:.4s;
+}
+
+.lightbox.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.lightbox img{
+  max-width:88%;
+  max-height:88vh;
+  border-radius:18px;
+}
+
+.close-btn,
+.prev-btn,
+.next-btn{
+  position:absolute;
+  background:rgba(255,255,255,.1);
+  border:none;
+  color:#fff;
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  cursor:pointer;
+  font-size:20px;
+  backdrop-filter:blur(10px);
+  transition:.3s;
+  z-index: 10;
+}
+
+.close-btn:hover,
+.prev-btn:hover,
+.next-btn:hover{
+  background:#fff;
+  color:#111;
+}
+
+.close-btn{
+  top:40px;
+  right:40px;
+}
+
+.prev-btn{
+  left:40px;
+}
+
+.next-btn{
+  right:40px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.site-footer{
+  background:#111;
+  color:#fff;
+  text-align:center;
+  padding:35px;
+  margin-top:80px;
+}
+
+.site-footer p{
+  color:rgba(255,255,255,.7);
+  font-size:14px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:991px){
+  .work-title h1{
+    font-size:72px;
+  }
+}
+
+@media(max-width:768px){
+  .header-container{
+    padding:0 25px;
+  }
+
+  .logo a{
+    font-size:42px;
+  }
+
+  .nav-links{
+    gap:20px;
+  }
+
+  .nav-links a{
+    font-size:11px;
+  }
+
+  .work-hero{
+    padding:140px 20px 50px;
+  }
+
+  .work-title h1{
+    font-size:52px;
+  }
+
+  .gallery{
+    columns:2 160px;
+  }
+
+  .prev-btn,
+  .next-btn{
+    display:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="main-header">
+  <div class="header-container">
+    <div class="logo">
+      <a href="index.html" class="logo">Naresh Sharma</a>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">HOME</a>
+      <a href="work.html">WORK</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </div>
+</header>
+
+<section class="work-hero">
+  <div class="work-title">
+    <span>SELECTED PROJECTS</span>
+    <h1>Idea . Art . Motion</h1>
+  </div>
+
+  <nav class="nav-links filters">
+    <button class="filter-btn active" data-filter="all">ALL</button>
+    <button class="filter-btn" data-filter="ui">UI Designs</button>
+    <button class="filter-btn" data-filter="logo">Logo/Brands</button>
+    <button class="filter-btn" data-filter="gameart">Game/Concept Art</button>
+    <button class="filter-btn" data-filter="drawing">Drawings</button>
+    <button class="filter-btn" data-filter="promo">Promotions</button>
+  </nav>
+
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<div class="lightbox">
+  <button class="close-btn">✕</button>
+  <button class="prev-btn">←</button>
+  <img src="" alt="">
+  <button class="next-btn">→</button>
+</div>
+
+<footer class="site-footer">
+  <p>© 2026 Naresh Sharma — Creative Product Designer</p>
+</footer>
+
+<script>
+/* =========================
+   IMAGE + GIF + VIDEO DATA
+========================= */
+
+const categories = ['ui', 'logo', 'gameart', 'drawing', 'promo'];
+const gallery = document.getElementById('gallery');
+const images = [];
+
+/* ========= REUSABLE FUNCTIONS ========= */
+function addImages(folder, prefix, count, category, title){
+  for(let i = 1; i <= count; i++){
+    images.push({
+      type: 'image',
+      src: `images/${folder}/${prefix}${i}.jpg`,
+      category,
+      title
+    });
+  }
+}
+
+function addGifs(folder, prefix, count, category, title){
+  for(let i = 1; i <= count; i++){
+    images.push({
+      type: 'gif',
+      src: `images/${folder}/${prefix}${i}.gif`,
+      category,
+      title
+    });
+  }
+}
+
+function addVideos(folder, prefix, count, category, title){
+  for(let i = 1; i <= count; i++){
+    images.push({
+      type: 'video',
+      src: `images/${folder}/${prefix}${i}.mp4`,
+      category,
+      title
+    });
+  }
+}
+
+/* ========= ADD YOUR ASSETS HERE ========= */
+
+// UI assets
+addImages('ui', 'RC', 25, 'ui', 'UI Design')
+
+// Logo assets
+addImages('logo', 'logo', 7, 'logo', 'Brand/Logos')
+
+// Game Art assets
+addImages('gameart', 'art', 37, 'gameart', 'Concept Art')
+
+// Drawings assets
+addImages('drawing', 'draw', 9, 'drawing', 'Drawings')
+
+// Promotions assets
+addImages('promo', 'promo', 42, 'promo', 'Promotion')
+
+/* Example on how to add Gifs and Videos:
+   addGifs('gameart', 'ui-gif', 5, 'gameart', 'UI Motion Clip')*/
+   addVideos('promo', 'video', 6, 'promo', 'Promo Reel')
+
+// Example: If you have images/ui/motion1.gif, motion2.gif...
+addGifs('gameart', 'motion', 3, 'gameart', 'UI Interactions');
+
+
+
+/* =========================
+   CREATE GALLERY
+========================= */
+
+function renderGallery(filter='all'){
+  gallery.innerHTML = '';
+
+  const filtered = filter === 'all'
+    ? images
+    : images.filter(img => img.category === filter);
+
+  filtered.forEach((img, index) => {
+    const div = document.createElement('div');
+    div.className = 'gallery-item';
+
+    div.innerHTML = `
+      ${
+        img.type === 'video'
+        ? `<video autoplay muted loop playsinline>
+            <source src="${img.src}" type="video/mp4">
+           </video>`
+        : `<img src="${img.src}" alt="">`
+      }
+      <div class="overlay"></div>
+      <div class="overlay-text">
+        <span>${img.category}</span>
+        <h3>${img.title}</h3>
+      </div>
+    `;
+
+    div.addEventListener('click', () => openLightbox(index, filtered));
+    gallery.appendChild(div);
+  });
+}
+
+renderGallery();
+
+const filterButtons = document.querySelectorAll('.filter-btn');
+filterButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterButtons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.getAttribute('data-filter');
+    renderGallery(filter);
+  });
+});
+
+/* =========================
+   LIGHTBOX
+========================= */
+
+const lightbox = document.querySelector('.lightbox');
+const lightboxImg = lightbox.querySelector('img');
+
+let currentIndex = 0;
+let currentGallery = [];
+
+function openLightbox(index, array){
+  currentGallery = array;
+  currentIndex = index;
+
+  const currentItem = currentGallery[currentIndex];
+  lightbox.classList.add('active');
+
+  // Remove old video if exists
+  const oldVideo = lightbox.querySelector('video');
+  if(oldVideo) oldVideo.remove();
+
+  if(currentItem.type === 'video'){
+    lightboxImg.style.display = 'none';
+
+    const video = document.createElement('video');
+    video.src = currentItem.src;
+    video.controls = true;
+    video.autoplay = true;
+    video.loop = true;
+    video.muted = true;        // <-- ADD THIS
+    video.playsInline = true;  // <-- ADD THIS (Crucial for iOS/Safari mobile)
+    video.style.maxWidth = '88%';
+    video.style.maxHeight = '88vh';
+    video.style.borderRadius = '18px';
+
+    lightbox.appendChild(video);
+  } else {
+    lightboxImg.style.display = 'block';
+    lightboxImg.src = currentItem.src;
+  }
+}
+
+function updateLightbox(){
+  openLightbox(currentIndex, currentGallery);
+}
+
+function showNext(){
+  currentIndex++;
+  if(currentIndex >= currentGallery.length){
+    currentIndex = 0;
+  }
+  updateLightbox();
+}
+
+function showPrev(){
+  currentIndex--;
+  if(currentIndex < 0){
+    currentIndex = currentGallery.length - 1;
+  }
+  updateLightbox();
+}
+
+document.querySelector('.close-btn').addEventListener('click', () => {
+  lightbox.classList.remove('active');
+  const video = lightbox.querySelector('video');
+  if(video) video.remove();
+});
+
+document.querySelector('.next-btn').addEventListener('click', showNext);
+document.querySelector('.prev-btn').addEventListener('click', showPrev);
+</script>
+
+</body>
+</html>
